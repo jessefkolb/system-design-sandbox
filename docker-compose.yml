@@ -1,0 +1,164 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: sandbox
+      POSTGRES_PASSWORD: sandbox
+      POSTGRES_DB: sandbox
+    volumes:
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sandbox -d sandbox"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: sandbox
+      RABBITMQ_DEFAULT_PASS: sandbox
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  api-1:
+    build: ./services/api
+    hostname: api-1
+    environment:
+      PORT: 3001
+      NODE_NAME: api-1
+      REDIS_URL: redis://redis:6379
+      DATABASE_URL: postgres://sandbox:sandbox@postgres:5432/sandbox
+      RABBITMQ_URL: amqp://sandbox:sandbox@rabbitmq:5672
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  api-2:
+    build: ./services/api
+    hostname: api-2
+    environment:
+      PORT: 3001
+      NODE_NAME: api-2
+      REDIS_URL: redis://redis:6379
+      DATABASE_URL: postgres://sandbox:sandbox@postgres:5432/sandbox
+      RABBITMQ_URL: amqp://sandbox:sandbox@rabbitmq:5672
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  api-3:
+    build: ./services/api
+    hostname: api-3
+    environment:
+      PORT: 3001
+      NODE_NAME: api-3
+      REDIS_URL: redis://redis:6379
+      DATABASE_URL: postgres://sandbox:sandbox@postgres:5432/sandbox
+      RABBITMQ_URL: amqp://sandbox:sandbox@rabbitmq:5672
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  worker:
+    build: ./services/worker
+    hostname: worker
+    environment:
+      CHAOS_PORT: 3002
+      DATABASE_URL: postgres://sandbox:sandbox@postgres:5432/sandbox
+      RABBITMQ_URL: amqp://sandbox:sandbox@rabbitmq:5672
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  lb:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./infra/lb/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - api-1
+      - api-2
+      - api-3
+
+  cdn:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./infra/cdn/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - lb
+
+  control-plane:
+    build: ./services/control-plane
+    ports:
+      - "4000:4000"
+    volumes:
+      - .:/workspace:ro
+    environment:
+      PORT: 4000
+      WORKSPACE_DIR: /workspace
+      REDIS_URL: redis://redis:6379
+      DATABASE_URL: postgres://sandbox:sandbox@postgres:5432/sandbox
+      RABBITMQ_API_URL: http://rabbitmq:15672/api
+      RABBITMQ_USER: sandbox
+      RABBITMQ_PASS: sandbox
+      API_NODES: api-1:3001,api-2:3001,api-3:3001
+      WORKER_URL: http://worker:3002
+      CDN_URL: http://cdn:80
+      LB_URL: http://lb:80
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      api-1:
+        condition: service_started
+      api-2:
+        condition: service_started
+      api-3:
+        condition: service_started
+      worker:
+        condition: service_started
+
+  web:
+    build: ./web
+    ports:
+      - "3000:3000"
+    depends_on:
+      - cdn
+      - control-plane
