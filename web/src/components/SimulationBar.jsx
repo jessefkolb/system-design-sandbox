@@ -51,13 +51,13 @@ export default function SimulationBar({
         {/* Brand & Control Plane Status */}
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
-            <div className="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]" />
-            <h1 className="text-sm font-bold tracking-tight text-slate-100">
+            <div className="w-3 h-3 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]" />
+            <h1 className="text-base font-bold tracking-tight text-slate-100">
               System Design Sandbox
             </h1>
           </div>
           <span
-            className={`text-[11px] px-2 py-0.5 rounded-full border ${
+            className={`text-xs px-2.5 py-0.5 rounded-full border ${
               controlOnline
                 ? 'bg-emerald-950/60 border-emerald-800/70 text-emerald-300'
                 : 'bg-red-950/70 border-red-800 text-red-300'
@@ -72,7 +72,7 @@ export default function SimulationBar({
           <select
             value={selectedItemId}
             onChange={(e) => onSelectItemId(Number(e.target.value))}
-            className="bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1.5 focus:outline-none focus:border-sky-500"
+            className="bg-slate-800 border border-slate-700 text-slate-200 text-[13px] rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-sky-500"
             title="Select Item ID for Read/Write"
           >
             <option value={1}>Item #1 (Distributed Lock)</option>
@@ -83,7 +83,7 @@ export default function SimulationBar({
           </select>
 
           <label
-            className={`flex items-center gap-1.5 text-xs text-slate-300 bg-slate-800/70 border border-slate-700/80 rounded-lg px-2.5 py-1.5 cursor-pointer select-none hover:border-slate-600 ${spotlightClass(
+            className={`flex items-center gap-2 text-[13px] text-slate-300 bg-slate-800/70 border border-slate-700/80 rounded-lg px-3 py-1.5 cursor-pointer select-none hover:border-slate-600 ${spotlightClass(
               'bypass-cdn'
             )}`}
           >
@@ -91,7 +91,7 @@ export default function SimulationBar({
               type="checkbox"
               checked={bypassCdn}
               onChange={(e) => onToggleBypassCdn(e.target.checked)}
-              className="accent-sky-400 rounded"
+              className="accent-sky-400 rounded w-3.5 h-3.5"
             />
             Bypass CDN
           </label>
@@ -99,56 +99,56 @@ export default function SimulationBar({
           <button
             onClick={() => onSendRead()}
             disabled={busy}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-xs font-medium text-white transition ${spotlightClass(
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-[13px] font-medium text-white transition ${spotlightClass(
               'send-read'
             )}`}
           >
-            <Play className="w-3.5 h-3.5" />
+            <Play className="w-4 h-4" />
             Send Read (GET)
           </button>
 
           <button
             onClick={onGraphQLRead}
             disabled={busy}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 text-xs font-medium text-white transition ${spotlightClass(
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 text-[13px] font-medium text-white transition ${spotlightClass(
               'graphql-read'
             )}`}
             title="Query item via Apollo Client (/graphql) using InMemoryCache"
           >
-            <Layers className="w-3.5 h-3.5" />
+            <Layers className="w-4 h-4" />
             GraphQL Read
           </button>
 
           <button
             onClick={onSendWrite}
             disabled={busy}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-xs font-medium text-white transition ${spotlightClass(
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-[13px] font-medium text-white transition ${spotlightClass(
               'send-write'
             )}`}
           >
-            <PenLine className="w-3.5 h-3.5" />
+            <PenLine className="w-4 h-4" />
             Send Write (POST)
           </button>
 
           <button
             onClick={onEnqueueJob}
             disabled={busy}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-xs font-medium text-white transition ${spotlightClass(
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-[13px] font-medium text-white transition ${spotlightClass(
               'enqueue-job'
             )}`}
           >
-            <Send className="w-3.5 h-3.5" />
+            <Send className="w-4 h-4" />
             Enqueue Job (Async)
           </button>
 
           <button
             onClick={onTrafficBurst}
             disabled={busy}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-50 text-xs font-medium text-white transition ${spotlightClass(
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-50 text-[13px] font-medium text-white transition ${spotlightClass(
               'traffic-burst'
             )}`}
           >
-            <Zap className="w-3.5 h-3.5" />
+            <Zap className="w-4 h-4" />
             Traffic Burst (20x)
           </button>
         </div>
@@ -159,22 +159,22 @@ export default function SimulationBar({
             href="#/docs/client-server-http"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[13px] font-medium text-slate-200 transition"
             title="Open beginner-friendly System Design Wiki in a new tab"
           >
-            <BookOpen className="w-3.5 h-3.5 text-sky-400" />
+            <BookOpen className="w-4 h-4 text-sky-400" />
             Docs
           </a>
 
           <button
             onClick={onToggleTutorial}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold transition ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-[13px] font-semibold transition ${
               tutorialActive
                 ? 'bg-sky-600 hover:bg-sky-500 border-sky-400 text-white shadow-[0_0_12px_rgba(56,189,248,0.35)]'
                 : 'bg-slate-800 hover:bg-slate-700 border-sky-700/60 text-sky-300'
             }`}
           >
-            <GraduationCap className="w-3.5 h-3.5" />
+            <GraduationCap className="w-4 h-4" />
             {tutorialActive ? 'Exit Tutorial Mode' : 'Tutorial Mode'}
           </button>
 
@@ -183,7 +183,7 @@ export default function SimulationBar({
               <select
                 value={selectedScenarioId}
                 onChange={(e) => onSelectScenarioId(e.target.value)}
-                className="bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-lg px-2.5 py-1.5 max-w-[215px] focus:outline-none focus:border-rose-500"
+                className="bg-slate-800 border border-slate-700 text-slate-200 text-[13px] rounded-lg px-2.5 py-1.5 max-w-[235px] focus:outline-none focus:border-rose-500"
               >
                 {SCENARIOS.map((sc) => (
                   <option key={sc.id} value={sc.id}>
@@ -195,9 +195,9 @@ export default function SimulationBar({
               <button
                 onClick={() => onTriggerScenario(activeScenario.id)}
                 disabled={busy}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-xs font-medium text-white transition"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-[13px] font-medium text-white transition"
               >
-                <Flame className="w-3.5 h-3.5" />
+                <Flame className="w-4 h-4" />
                 Trigger Fault
               </button>
             </>
@@ -206,25 +206,25 @@ export default function SimulationBar({
           <button
             onClick={onResetFaults}
             disabled={busy}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition ${spotlightClass(
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[13px] font-medium text-slate-200 transition ${spotlightClass(
               'reset-faults'
             )}`}
             title="Reset all simulated API crashes, DB latency, and worker pauses"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
+            <RotateCcw className="w-4 h-4" />
             Reset
           </button>
 
           {!tutorialActive && (
             <button
               onClick={onToggleHint}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium transition ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-[13px] font-medium transition ${
                 showHint
                   ? 'bg-sky-950 border-sky-600 text-sky-200'
                   : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200'
               }`}
             >
-              <HelpCircle className="w-3.5 h-3.5" />
+              <HelpCircle className="w-4 h-4" />
               Hint / How to Fix
             </button>
           )}
@@ -233,11 +233,11 @@ export default function SimulationBar({
 
       {/* Collapsible Scenario Hint Banner (Free-Play Mode only) */}
       {!tutorialActive && showHint && activeScenario && (
-        <div className="mt-2.5 p-3 rounded-lg bg-slate-950/90 border border-sky-800/60 flex items-start justify-between gap-4">
-          <div className="space-y-1 text-xs">
+        <div className="mt-2.5 p-3.5 rounded-lg bg-slate-950/90 border border-sky-800/60 flex items-start justify-between gap-4">
+          <div className="space-y-1.5 text-sm">
             <div className="font-semibold text-sky-300 flex items-center gap-2">
               <span>{activeScenario.name}</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-800/60">
+              <span className="text-xs px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-800/60">
                 Fault: {activeScenario.faultLabel}
               </span>
             </div>
@@ -250,9 +250,9 @@ export default function SimulationBar({
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => onInspectNode(activeScenario.focusNode, 'source')}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-sky-300"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[13px] text-sky-300"
             >
-              <FileCode2 className="w-3.5 h-3.5" />
+              <FileCode2 className="w-4 h-4" />
               Inspect {activeScenario.focusNode} Config
             </button>
             <button

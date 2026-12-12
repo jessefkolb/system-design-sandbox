@@ -197,7 +197,7 @@ function SystemNode({ data }) {
 
   return (
     <div
-      className={`relative w-[184px] rounded-xl bg-slate-900/95 px-3 py-2.5 border transition-all duration-200 cursor-pointer select-none ${
+      className={`relative w-[216px] rounded-xl bg-slate-900/95 px-3.5 py-3 border transition-all duration-200 cursor-pointer select-none ${
         isTutorialTarget
           ? 'border-sky-400 ring-2 ring-sky-400 ring-offset-2 ring-offset-slate-950 shadow-[0_0_24px_rgba(56,189,248,0.45)]'
           : traceStyle
@@ -208,33 +208,33 @@ function SystemNode({ data }) {
       }`}
     >
       {isTutorialTarget && (
-        <span className="absolute -top-2.5 -right-2 px-1.5 py-0.5 rounded-full bg-sky-400 text-slate-950 text-[9px] font-bold uppercase tracking-wider shadow animate-bounce">
+        <span className="absolute -top-2.5 -right-2 px-2 py-0.5 rounded-full bg-sky-400 text-slate-950 text-[11px] font-bold uppercase tracking-wider shadow animate-bounce">
           Click
         </span>
       )}
 
-      <Handle id="left" type="target" position={Position.Left} className="!bg-slate-500 !w-2 !h-2 !border-0" />
-      <Handle id="top" type="source" position={Position.Top} className="!bg-slate-500 !w-2 !h-2 !border-0" />
-      <Handle id="bottom" type="target" position={Position.Bottom} className="!bg-slate-500 !w-2 !h-2 !border-0" />
+      <Handle id="left" type="target" position={Position.Left} className="!bg-slate-500 !w-2.5 !h-2.5 !border-0" />
+      <Handle id="top" type="source" position={Position.Top} className="!bg-slate-500 !w-2.5 !h-2.5 !border-0" />
+      <Handle id="bottom" type="target" position={Position.Bottom} className="!bg-slate-500 !w-2.5 !h-2.5 !border-0" />
 
-      <div className="flex items-center justify-between gap-2 mb-1.5">
-        <div className="flex items-center gap-2 min-w-0">
+      <div className="flex items-center justify-between gap-2 mb-2">
+        <div className="flex items-center gap-2.5 min-w-0">
           <div className="p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-sky-400 shrink-0">
-            <Icon className="w-4 h-4" />
+            <Icon className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <div className="text-xs font-semibold text-slate-100 truncate">{title}</div>
-            <div className="text-[10px] text-slate-400 truncate">{subtitle}</div>
+            <div className="text-[15px] font-bold text-slate-100 truncate leading-tight">{title}</div>
+            <div className="text-xs text-slate-400 truncate mt-0.5">{subtitle}</div>
           </div>
         </div>
-        <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${meta.dot}`} />
+        <span className={`w-3 h-3 rounded-full shrink-0 ${meta.dot}`} />
       </div>
 
-      <div className={`text-[10px] px-2 py-0.5 rounded-md truncate text-center ${meta.pillTone}`}>
+      <div className={`text-xs font-medium px-2.5 py-1 rounded-md truncate text-center ${meta.pillTone}`}>
         {meta.pill}
       </div>
 
-      <Handle id="right" type="source" position={Position.Right} className="!bg-slate-500 !w-2 !h-2 !border-0" />
+      <Handle id="right" type="source" position={Position.Right} className="!bg-slate-500 !w-2.5 !h-2.5 !border-0" />
     </div>
   );
 }
@@ -242,16 +242,16 @@ function SystemNode({ data }) {
 const nodeTypes = { systemNode: SystemNode };
 
 const BASE_NODES = [
-  { id: 'client', position: { x: 25, y: 195 }, data: { title: 'Browser Client', subtitle: 'React UI • :3000' } },
-  { id: 'cdn', position: { x: 245, y: 195 }, data: { title: 'CDN / Edge', subtitle: 'Nginx Cache • :8080' } },
-  { id: 'lb', position: { x: 465, y: 195 }, data: { title: 'Load Balancer', subtitle: 'Nginx Upstream' } },
-  { id: 'api-1', position: { x: 700, y: 40 }, data: { title: 'api-1', subtitle: 'Express • :3001' } },
-  { id: 'api-2', position: { x: 700, y: 195 }, data: { title: 'api-2', subtitle: 'Express • :3001' } },
-  { id: 'api-3', position: { x: 700, y: 350 }, data: { title: 'api-3', subtitle: 'Express • :3001' } },
-  { id: 'redis', position: { x: 965, y: 40 }, data: { title: 'Redis Cache', subtitle: 'KV Store • :6379' } },
-  { id: 'postgres', position: { x: 965, y: 195 }, data: { title: 'PostgreSQL', subtitle: 'Primary DB • :5432' } },
-  { id: 'rabbitmq', position: { x: 965, y: 350 }, data: { title: 'RabbitMQ', subtitle: 'jobs_queue • :5672' } },
-  { id: 'worker', position: { x: 1215, y: 350 }, data: { title: 'Worker', subtitle: 'Async Consumer' } },
+  { id: 'client', position: { x: 15, y: 205 }, data: { title: 'Browser Client', subtitle: 'React UI • :3000' } },
+  { id: 'cdn', position: { x: 290, y: 205 }, data: { title: 'CDN / Edge', subtitle: 'Nginx Cache • :8080' } },
+  { id: 'lb', position: { x: 565, y: 205 }, data: { title: 'Load Balancer', subtitle: 'Nginx Upstream' } },
+  { id: 'api-1', position: { x: 845, y: 30 }, data: { title: 'api-1', subtitle: 'Express • :3001' } },
+  { id: 'api-2', position: { x: 845, y: 205 }, data: { title: 'api-2', subtitle: 'Express • :3001' } },
+  { id: 'api-3', position: { x: 845, y: 380 }, data: { title: 'api-3', subtitle: 'Express • :3001' } },
+  { id: 'redis', position: { x: 1135, y: 30 }, data: { title: 'Redis Cache', subtitle: 'KV Store • :6379' } },
+  { id: 'postgres', position: { x: 1135, y: 205 }, data: { title: 'PostgreSQL', subtitle: 'Primary DB • :5432' } },
+  { id: 'rabbitmq', position: { x: 1135, y: 380 }, data: { title: 'RabbitMQ', subtitle: 'jobs_queue • :5672' } },
+  { id: 'worker', position: { x: 1415, y: 380 }, data: { title: 'Worker', subtitle: 'Async Consumer' } },
 ];
 
 const BASE_EDGES = [
@@ -397,7 +397,7 @@ export default function ArchitectureGraph({
           labelStyle: label
             ? {
                 fill: ms >= 150 ? '#fda4af' : ms >= 35 ? '#fcd34d' : '#e2e8f0',
-                fontSize: 10,
+                fontSize: 12,
                 fontWeight: 700,
                 fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
               }
@@ -410,7 +410,7 @@ export default function ArchitectureGraph({
                 strokeWidth: 1,
               }
             : undefined,
-          labelBgPadding: [6, 3],
+          labelBgPadding: [7, 4],
           labelBgBorderRadius: 6,
           style: {
             stroke: color,
@@ -445,7 +445,9 @@ export default function ArchitectureGraph({
         nodeTypes={nodeTypes}
         onNodeClick={(_event, node) => onSelectNode(node.id)}
         fitView
-        fitViewOptions={{ padding: 0.16 }}
+        fitViewOptions={{ padding: 0.08 }}
+        minZoom={0.45}
+        maxZoom={1.6}
         nodesDraggable={false}
         nodesConnectable={false}
         elementsSelectable={true}
@@ -457,8 +459,8 @@ export default function ArchitectureGraph({
 
       {/* Top-Center Live In-Flight or Trace Breakdown Pill */}
       {inFlight ? (
-        <div className="absolute top-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/95 backdrop-blur border border-sky-500/50 shadow-lg text-xs">
-          <Loader2 className="w-3.5 h-3.5 text-sky-400 animate-spin" />
+        <div className="absolute top-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2.5 px-4 py-2 rounded-full bg-slate-900/95 backdrop-blur border border-sky-500/50 shadow-lg text-xs sm:text-sm">
+          <Loader2 className="w-4 h-4 text-sky-400 animate-spin" />
           <span className="font-mono text-slate-200">
             In flight: <strong className="text-sky-300">{inFlight.method}</strong> {inFlight.path}
           </span>
@@ -466,7 +468,7 @@ export default function ArchitectureGraph({
         </div>
       ) : (
         activeTrace && (
-          <div className="absolute top-3 left-1/2 -translate-x-1/2 z-10 flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/95 backdrop-blur border border-slate-700/90 shadow-lg text-[11px]">
+          <div className="absolute top-3 left-1/2 -translate-x-1/2 z-10 flex flex-wrap items-center gap-3 px-4 py-2 rounded-full bg-slate-900/95 backdrop-blur border border-slate-700/90 shadow-lg text-xs sm:text-sm">
             <span className="font-mono text-slate-200">
               <strong className="text-sky-300">{activeTrace.method}</strong> {activeTrace.path}
             </span>
@@ -474,7 +476,7 @@ export default function ArchitectureGraph({
 
             {visibleSegments.length > 0 && (
               <div
-                className="w-24 h-2 rounded-full bg-slate-800 overflow-hidden flex"
+                className="w-28 h-2.5 rounded-full bg-slate-800 overflow-hidden flex"
                 title={visibleSegments.map((s) => `${s.label}: ${s.ms}ms`).join(' | ')}
               >
                 {visibleSegments.map((s) => (
@@ -488,8 +490,8 @@ export default function ArchitectureGraph({
             )}
 
             {activeTrace.bottleneck && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-950/90 border border-rose-700/80 text-rose-200 font-medium">
-                <AlertTriangle className="w-3 h-3 text-rose-400" />
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-950/90 border border-rose-700/80 text-rose-200 font-medium text-xs">
+                <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />
                 Bottleneck: {activeTrace.bottleneck.label} ({activeTrace.bottleneck.ms}ms •{' '}
                 {activeTrace.bottleneck.pct}%)
               </span>
@@ -498,10 +500,10 @@ export default function ArchitectureGraph({
             {onClearActiveTrace && (
               <button
                 onClick={onClearActiveTrace}
-                className="p-0.5 rounded-full text-slate-400 hover:text-slate-100 hover:bg-slate-800"
+                className="p-1 rounded-full text-slate-400 hover:text-slate-100 hover:bg-slate-800"
                 title="Dismiss trace highlight"
               >
-                <X className="w-3 h-3" />
+                <X className="w-3.5 h-3.5" />
               </button>
             )}
           </div>
@@ -509,18 +511,18 @@ export default function ArchitectureGraph({
       )}
 
       {/* Legend */}
-      <div className="absolute bottom-3 left-14 flex items-center gap-3 px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 text-[11px] text-slate-300 pointer-events-none">
+      <div className="absolute bottom-3 left-14 flex items-center gap-3.5 px-3.5 py-2 rounded-lg bg-slate-900/90 border border-slate-800 text-xs text-slate-300 pointer-events-none">
         <span className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-emerald-400" /> Cache HIT / Fast
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" /> Cache HIT / Fast
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-amber-400" /> 35–149ms / MISS
+          <span className="w-2.5 h-2.5 rounded-full bg-amber-400" /> 35–149ms / MISS
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-rose-500" /> Bottleneck (&ge;150ms)
+          <span className="w-2.5 h-2.5 rounded-full bg-rose-500" /> Bottleneck (&ge;150ms)
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-purple-400" /> Async Queue
+          <span className="w-2.5 h-2.5 rounded-full bg-purple-400" /> Async Queue
         </span>
       </div>
     </div>
