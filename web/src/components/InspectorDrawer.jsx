@@ -105,7 +105,7 @@ export default function InspectorDrawer({
           </div>
 
           <div className="p-3.5 rounded-lg bg-slate-950 border border-slate-800 space-y-3">
-            <div className="text-xs font-semibold text-slate-200">
+            <div className="text-sm font-semibold text-slate-200">
               Apollo Client Fetch Policy
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -113,7 +113,7 @@ export default function InspectorDrawer({
                 <button
                   key={policy}
                   onClick={() => onChangeApolloPolicy(policy)}
-                  className={`px-2.5 py-1.5 rounded-lg border text-xs font-mono transition ${
+                  className={`px-3 py-2 rounded-lg border text-xs font-mono transition ${
                     apolloPolicy === policy
                       ? 'bg-cyan-950 border-cyan-500 text-cyan-200 font-semibold'
                       : 'bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800'
@@ -126,7 +126,7 @@ export default function InspectorDrawer({
 
             <button
               onClick={onClearApolloCache}
-              className={`w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white transition ${spotRing(
+              className={`w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-sm font-semibold text-white transition ${spotRing(
                 'chaos-clear-apollo'
               )}`}
             >
@@ -136,10 +136,10 @@ export default function InspectorDrawer({
           </div>
 
           <div className="rounded-lg bg-slate-950 border border-slate-800 overflow-hidden">
-            <div className="px-3 py-2 border-b border-slate-800 text-xs font-semibold text-slate-200">
+            <div className="px-3.5 py-2.5 border-b border-slate-800 text-xs font-semibold text-slate-200">
               Normalized Cache Snapshot (RAM)
             </div>
-            <pre className="p-3 text-[11px] font-mono text-cyan-200 max-h-56 overflow-auto">
+            <pre className="p-3.5 text-xs font-mono text-cyan-200 max-h-56 overflow-auto">
               {snap.totalKeys > 0
                 ? JSON.stringify(snap.raw, null, 2)
                 : '// Apollo InMemoryCache is currently empty.\n// Click "GraphQL Read" to populate it.'}
@@ -166,10 +166,10 @@ export default function InspectorDrawer({
           </div>
 
           <div className="p-3.5 rounded-lg bg-slate-950 border border-slate-800 space-y-3">
-            <div className="text-xs font-semibold text-slate-200">Chaos Controls ({nodeId})</div>
+            <div className="text-sm font-semibold text-slate-200">Chaos Controls ({nodeId})</div>
             <button
               onClick={() => onChaosAction({ target: nodeId, down: !isDown })}
-              className={`w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition ${
+              className={`w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold transition ${
                 isDown
                   ? 'bg-emerald-600 hover:bg-emerald-500 text-white'
                   : 'bg-rose-600 hover:bg-rose-500 text-white'
@@ -180,7 +180,7 @@ export default function InspectorDrawer({
             </button>
 
             <div className="space-y-1.5 pt-1">
-              <div className="flex justify-between text-xs">
+              <div className="flex justify-between text-xs sm:text-sm">
                 <span className="text-slate-300">Injected DB Latency</span>
                 <span className="font-mono text-amber-300">{dbLatency} ms</span>
               </div>
@@ -198,13 +198,13 @@ export default function InspectorDrawer({
               <div className="flex gap-2 pt-1">
                 <button
                   onClick={() => onChaosAction({ target: 'all-apis', dbLatencyMs: 500 })}
-                  className="flex-1 px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] text-amber-300"
+                  className="flex-1 px-3 py-2 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-amber-300"
                 >
                   Apply 500ms to All APIs
                 </button>
                 <button
                   onClick={() => onChaosAction({ target: 'all-apis', dbLatencyMs: 0 })}
-                  className="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] text-slate-300"
+                  className="px-3 py-2 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-300"
                 >
                   Clear Delay
                 </button>
@@ -231,13 +231,13 @@ export default function InspectorDrawer({
           </div>
 
           <div className="p-3.5 rounded-lg bg-slate-950 border border-slate-800 space-y-2.5">
-            <div className="text-xs font-semibold text-slate-200">Cache Chaos</div>
-            <p className="text-[11px] text-slate-400">
+            <div className="text-sm font-semibold text-slate-200">Cache Chaos</div>
+            <p className="text-xs text-slate-400 leading-relaxed">
               Wipe all cached keys immediately to force a cold-cache miss storm against PostgreSQL.
             </p>
             <button
               onClick={onFlushRedis}
-              className={`w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white transition ${spotRing(
+              className={`w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-sm font-semibold text-white transition ${spotRing(
                 'chaos-flush-redis'
               )}`}
             >
@@ -269,10 +269,10 @@ export default function InspectorDrawer({
           </div>
 
           <div className="p-3.5 rounded-lg bg-slate-950 border border-slate-800 space-y-3">
-            <div className="text-xs font-semibold text-slate-200">Worker Chaos Controls</div>
+            <div className="text-sm font-semibold text-slate-200">Worker Chaos Controls</div>
             <button
               onClick={() => onChaosAction({ target: 'worker', paused: !paused })}
-              className={`w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition ${
+              className={`w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold transition ${
                 paused
                   ? 'bg-emerald-600 hover:bg-emerald-500 text-white'
                   : 'bg-amber-600 hover:bg-amber-500 text-white'
@@ -283,7 +283,7 @@ export default function InspectorDrawer({
             </button>
 
             <div className="space-y-1">
-              <div className="flex justify-between text-xs">
+              <div className="flex justify-between text-xs sm:text-sm">
                 <span className="text-slate-300">Simulated Job Fail Rate</span>
                 <span className="font-mono text-rose-300">{failRatePct}%</span>
               </div>
@@ -301,7 +301,7 @@ export default function InspectorDrawer({
             </div>
 
             <div className="space-y-1">
-              <div className="flex justify-between text-xs">
+              <div className="flex justify-between text-xs sm:text-sm">
                 <span className="text-slate-300">Work Duration</span>
                 <span className="font-mono text-purple-300">{workMs} ms</span>
               </div>
@@ -341,9 +341,9 @@ export default function InspectorDrawer({
             href="http://localhost:15672"
             target="_blank"
             rel="noreferrer"
-            className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-orange-300 font-medium"
+            className="w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm text-orange-300 font-medium"
           >
-            <ExternalLink className="w-3.5 h-3.5" />
+            <ExternalLink className="w-4 h-4" />
             Open RabbitMQ Management (:15672 • sandbox/sandbox)
           </a>
         </div>
@@ -362,15 +362,15 @@ export default function InspectorDrawer({
           </div>
 
           <div className="rounded-lg bg-slate-950 border border-slate-800 overflow-hidden">
-            <div className="px-3 py-2 border-b border-slate-800 text-xs font-semibold text-slate-200">
+            <div className="px-3.5 py-2.5 border-b border-slate-800 text-sm font-semibold text-slate-200">
               Recent Jobs Table
             </div>
             <div className="divide-y divide-slate-800/70 max-h-64 overflow-y-auto">
               {(p?.recentJobs || []).length === 0 ? (
-                <div className="p-3 text-xs text-slate-500">No async jobs enqueued yet.</div>
+                <div className="p-3.5 text-xs text-slate-500">No async jobs enqueued yet.</div>
               ) : (
                 p.recentJobs.map((job) => (
-                  <div key={job.id} className="px-3 py-2 flex items-center justify-between text-[11px]">
+                  <div key={job.id} className="px-3.5 py-2.5 flex items-center justify-between text-xs">
                     <span className="font-mono text-slate-300">
                       #{job.id} • {job.type}
                     </span>
@@ -416,7 +416,7 @@ export default function InspectorDrawer({
           />
           <MetricCard label="Tier" value={meta.tier} />
         </div>
-        <div className="p-3.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-300 space-y-2">
+        <div className="p-4 rounded-lg bg-slate-950 border border-slate-800 text-sm text-slate-300 leading-relaxed space-y-2">
           <p>
             Configuration for <strong>{meta.title}</strong> is mounted live from disk. Switch to the{' '}
             <button
@@ -433,58 +433,58 @@ export default function InspectorDrawer({
   };
 
   return (
-    <aside className="w-[460px] max-w-[48vw] bg-slate-900 border-l border-slate-800 flex flex-col shrink-0 z-10">
+    <aside className="w-[500px] max-w-[46vw] bg-slate-900 border-l border-slate-800 flex flex-col shrink-0 z-10">
       {/* Header */}
-      <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+      <div className="px-4 py-3.5 border-b border-slate-800 flex items-center justify-between">
         <div>
-          <div className="text-[10px] uppercase tracking-wider text-sky-400 font-semibold">
+          <div className="text-xs uppercase tracking-wider text-sky-400 font-semibold">
             {meta.tier}
           </div>
-          <h2 className="text-sm font-bold text-slate-100">{meta.title}</h2>
-          <div className="text-xs text-slate-400">{meta.subtitle}</div>
+          <h2 className="text-base font-bold text-slate-100">{meta.title}</h2>
+          <div className="text-sm text-slate-400">{meta.subtitle}</div>
         </div>
         <button
           onClick={onClose}
           className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800"
           aria-label="Close inspector"
         >
-          <X className="w-4 h-4" />
+          <X className="w-5 h-5" />
         </button>
       </div>
 
       {/* Tabs */}
-      <div className="grid grid-cols-3 border-b border-slate-800 bg-slate-950/60 text-xs">
+      <div className="grid grid-cols-3 border-b border-slate-800 bg-slate-950/60 text-sm">
         <button
           onClick={() => onChangeTab('overview')}
-          className={`flex items-center justify-center gap-1.5 py-2.5 border-b-2 transition ${
+          className={`flex items-center justify-center gap-1.5 py-3 border-b-2 transition ${
             activeTab === 'overview'
               ? 'border-sky-400 text-sky-300 font-semibold bg-slate-900'
               : 'border-transparent text-slate-400 hover:text-slate-200'
           }`}
         >
-          <BookOpen className="w-3.5 h-3.5" />
+          <BookOpen className="w-4 h-4" />
           Overview
         </button>
         <button
           onClick={() => onChangeTab('metrics')}
-          className={`flex items-center justify-center gap-1.5 py-2.5 border-b-2 transition ${
+          className={`flex items-center justify-center gap-1.5 py-3 border-b-2 transition ${
             activeTab === 'metrics'
               ? 'border-sky-400 text-sky-300 font-semibold bg-slate-900'
               : 'border-transparent text-slate-400 hover:text-slate-200'
           } ${spotRing('tab-metrics')}`}
         >
-          <Activity className="w-3.5 h-3.5" />
+          <Activity className="w-4 h-4" />
           Metrics &amp; Chaos
         </button>
         <button
           onClick={() => onChangeTab('source')}
-          className={`flex items-center justify-center gap-1.5 py-2.5 border-b-2 transition ${
+          className={`flex items-center justify-center gap-1.5 py-3 border-b-2 transition ${
             activeTab === 'source'
               ? 'border-sky-400 text-sky-300 font-semibold bg-slate-900'
               : 'border-transparent text-slate-400 hover:text-slate-200'
           } ${spotRing('tab-source')}`}
         >
-          <FileCode2 className="w-3.5 h-3.5" />
+          <FileCode2 className="w-4 h-4" />
           Source / Config
         </button>
       </div>
@@ -492,30 +492,30 @@ export default function InspectorDrawer({
       {/* Tab Body */}
       <div className="flex-1 overflow-y-auto p-4">
         {activeTab === 'overview' && (
-          <div className="space-y-4 text-xs leading-relaxed">
+          <div className="space-y-4 text-sm leading-relaxed">
             <section className="space-y-1.5">
-              <h3 className="text-[11px] uppercase tracking-wider font-semibold text-slate-400">
+              <h3 className="text-xs uppercase tracking-wider font-semibold text-slate-400">
                 What It Does
               </h3>
               <p className="text-slate-200">{meta.overview}</p>
             </section>
 
             <section className="space-y-1.5">
-              <h3 className="text-[11px] uppercase tracking-wider font-semibold text-slate-400">
+              <h3 className="text-xs uppercase tracking-wider font-semibold text-slate-400">
                 Why It Exists
               </h3>
               <p className="text-slate-300">{meta.whyItExists}</p>
             </section>
 
             <section className="space-y-2">
-              <h3 className="text-[11px] uppercase tracking-wider font-semibold text-slate-400">
+              <h3 className="text-xs uppercase tracking-wider font-semibold text-slate-400">
                 Design Trade-Offs
               </h3>
               <ul className="space-y-2">
                 {meta.tradeoffs.map((t, i) => (
                   <li
                     key={i}
-                    className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-300"
+                    className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-slate-300"
                   >
                     {t}
                   </li>
@@ -535,7 +535,7 @@ export default function InspectorDrawer({
                   <button
                     key={f.path}
                     onClick={() => setSelectedFileIndex(idx)}
-                    className={`px-2.5 py-1 rounded text-[11px] font-mono border transition ${
+                    className={`px-2.5 py-1.5 rounded text-xs font-mono border transition ${
                       idx === selectedFileIndex
                         ? 'bg-sky-950 border-sky-500 text-sky-200'
                         : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'
@@ -552,41 +552,41 @@ export default function InspectorDrawer({
                     href={`#/code?path=${encodeURIComponent(currentFile.path)}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded bg-sky-950/70 hover:bg-sky-900 border border-sky-700/70 text-[11px] text-sky-300"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-sky-950/70 hover:bg-sky-900 border border-sky-700/70 text-xs text-sky-300"
                     title="Open in full Read-Only Annotated Code Viewer in a new tab"
                   >
                     Annotated
-                    <ExternalLink className="w-3 h-3" />
+                    <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 )}
                 <button
                   onClick={() => loadFile(currentFile)}
                   disabled={fileLoading}
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] text-slate-200"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200"
                   title="Re-read actual file from disk"
                 >
-                  <RefreshCw className={`w-3 h-3 ${fileLoading ? 'animate-spin' : ''}`} />
+                  <RefreshCw className={`w-3.5 h-3.5 ${fileLoading ? 'animate-spin' : ''}`} />
                   Refresh
                 </button>
               </div>
             </div>
 
             {currentFile && (
-              <div className="text-[11px] font-mono text-slate-400 flex items-center justify-between">
+              <div className="text-xs font-mono text-slate-400 flex items-center justify-between">
                 <span>{currentFile.path}</span>
                 {fileData?.size != null && <span>{fileData.size} bytes</span>}
               </div>
             )}
 
             {fileError && (
-              <div className="p-3 rounded-lg bg-red-950/60 border border-red-800 text-xs text-red-200">
+              <div className="p-3 rounded-lg bg-red-950/60 border border-red-800 text-sm text-red-200">
                 Failed to load file: {fileError}
               </div>
             )}
 
             {fileData && (
               <div className="flex-1 rounded-lg border border-slate-800 bg-[#0d1117] overflow-auto">
-                <pre className="p-3 text-[11px] leading-5 font-mono">
+                <pre className="p-3.5 text-[13px] leading-6 font-mono">
                   <code
                     className="hljs"
                     dangerouslySetInnerHTML={{ __html: highlightedHtml }}
@@ -611,9 +611,9 @@ function MetricCard({ label, value, tone = 'slate' }) {
   };
 
   return (
-    <div className={`p-2.5 rounded-lg bg-slate-950 border ${toneMap[tone] || toneMap.slate}`}>
-      <div className="text-[10px] uppercase tracking-wider text-slate-400">{label}</div>
-      <div className="text-sm font-bold font-mono mt-0.5 truncate">{value}</div>
+    <div className={`p-3 rounded-lg bg-slate-950 border ${toneMap[tone] || toneMap.slate}`}>
+      <div className="text-xs uppercase tracking-wider text-slate-400">{label}</div>
+      <div className="text-base font-bold font-mono mt-0.5 truncate">{value}</div>
     </div>
   );
 }

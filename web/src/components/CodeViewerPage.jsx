@@ -290,9 +290,9 @@ export default function CodeViewerPage({
               e.preventDefault();
               onBackToSandbox();
             }}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[13px] font-medium text-slate-200 transition shrink-0"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft className="w-4 h-4" />
             Sandbox
           </a>
 
@@ -300,20 +300,20 @@ export default function CodeViewerPage({
             href="#/docs/client-server-http"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-sky-300 transition shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[13px] font-medium text-sky-300 transition shrink-0"
           >
-            <BookOpen className="w-3.5 h-3.5" />
+            <BookOpen className="w-4 h-4" />
             Wiki
-            <ExternalLink className="w-2.5 h-2.5 opacity-75" />
+            <ExternalLink className="w-3 h-3 opacity-75" />
           </a>
 
           <div className="flex items-center gap-2 min-w-0 pl-1">
             <Code2 className="w-4 h-4 text-sky-400 shrink-0" />
-            <span className="font-mono text-xs sm:text-sm font-semibold text-slate-100 truncate">
+            <span className="font-mono text-sm font-semibold text-slate-100 truncate">
               {filePath}
             </span>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-[10px] text-slate-300 shrink-0">
-              <Lock className="w-2.5 h-2.5 text-amber-400" />
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-xs text-slate-300 shrink-0">
+              <Lock className="w-3 h-3 text-amber-400" />
               Read-Only
             </span>
           </div>
@@ -323,9 +323,9 @@ export default function CodeViewerPage({
           {annotationCount > 0 && (
             <button
               onClick={toggleExpandAll}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-sky-300 transition"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[13px] text-sky-300 transition"
             >
-              <HelpCircle className="w-3.5 h-3.5" />
+              <HelpCircle className="w-4 h-4" />
               {allExpanded ? `Collapse Notes (${annotationCount})` : `Expand All Notes (${annotationCount})`}
             </button>
           )}
@@ -333,9 +333,9 @@ export default function CodeViewerPage({
           <button
             onClick={loadFile}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 transition"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[13px] text-slate-200 transition"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
             Refresh
           </button>
         </div>
@@ -345,27 +345,27 @@ export default function CodeViewerPage({
       <div className="flex-1 flex min-h-0 overflow-hidden">
         {/* Repository File Explorer Sidebar */}
         {sidebarOpen && (
-          <aside className="w-64 bg-slate-900/70 border-r border-slate-800 flex flex-col shrink-0">
-            <div className="p-2.5 border-b border-slate-800">
+          <aside className="w-72 bg-slate-900/70 border-r border-slate-800 flex flex-col shrink-0">
+            <div className="p-3 border-b border-slate-800">
               <div className="relative">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" />
+                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2" />
                 <input
                   type="text"
                   value={treeFilter}
                   onChange={(e) => setTreeFilter(e.target.value)}
                   placeholder="Filter repo files..."
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-8 pr-2.5 py-1 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-9 pr-3 py-1.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500"
                 />
               </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-2.5 space-y-4">
+            <div className="flex-1 overflow-y-auto p-3 space-y-4">
               {Object.entries(groupedTree).map(([group, files]) => {
                 if (files.length === 0) return null;
                 return (
                   <div key={group}>
-                    <div className="px-2 mb-1 flex items-center gap-1.5 text-[10px] uppercase tracking-wider font-semibold text-slate-500">
-                      <FolderOpen className="w-3 h-3" />
+                    <div className="px-2 mb-1 flex items-center gap-1.5 text-xs uppercase tracking-wider font-semibold text-slate-500">
+                      <FolderOpen className="w-3.5 h-3.5" />
                       {group}
                     </div>
                     <ul className="space-y-0.5">
@@ -383,7 +383,7 @@ export default function CodeViewerPage({
                                 e.preventDefault();
                                 onSelectFile(f);
                               }}
-                              className={`flex-1 min-w-0 flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-md font-mono text-[11px] transition ${
+                              className={`flex-1 min-w-0 flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-md font-mono text-[13px] transition ${
                                 active
                                   ? 'bg-sky-950/80 border border-sky-700/60 text-sky-200 font-semibold'
                                   : 'text-slate-300 hover:bg-slate-800/70 hover:text-white'
@@ -391,11 +391,11 @@ export default function CodeViewerPage({
                               title={f}
                             >
                               <span className="flex items-center gap-1.5 min-w-0">
-                                <FileCode2 className="w-3 h-3 text-slate-500 shrink-0" />
+                                <FileCode2 className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                                 <span className="truncate">{displayName}</span>
                               </span>
                               {noteCount > 0 && (
-                                <span className="px-1.5 py-0.2 rounded bg-sky-950 text-sky-300 border border-sky-800/60 text-[9px] shrink-0">
+                                <span className="px-1.5 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/60 text-[11px] shrink-0">
                                   {noteCount}
                                 </span>
                               )}
@@ -407,7 +407,7 @@ export default function CodeViewerPage({
                               className="p-1 rounded text-slate-500 hover:text-sky-300 opacity-0 group-hover:opacity-100 transition"
                               title={`Open ${f} in a new tab`}
                             >
-                              <ExternalLink className="w-3 h-3" />
+                              <ExternalLink className="w-3.5 h-3.5" />
                             </a>
                           </li>
                         );
@@ -423,7 +423,7 @@ export default function CodeViewerPage({
         {/* Code + Side-by-Side Plain-English Annotations */}
         <main className="flex-1 overflow-y-auto bg-[#0d1117]">
           {error && (
-            <div className="m-6 p-4 rounded-xl bg-red-950/60 border border-red-800 text-xs text-red-200 space-y-1">
+            <div className="m-6 p-4 rounded-xl bg-red-950/60 border border-red-800 text-sm text-red-200 space-y-1">
               <div className="font-bold">Could not load {filePath} from Control Plane</div>
               <div>{error}</div>
               <div className="text-slate-400 pt-1">
@@ -435,7 +435,7 @@ export default function CodeViewerPage({
           {!error && fileData && (
             <div className="min-w-0 pb-16">
               {/* Sub-header metadata bar */}
-              <div className="px-4 py-2 bg-slate-950/90 border-b border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+              <div className="px-4 py-2.5 bg-slate-950/90 border-b border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
                 <span>
                   {lines.length} lines • {fileData.size} bytes
                   {annotationCount > 0
@@ -458,7 +458,7 @@ export default function CodeViewerPage({
                     <div
                       key={`${block.startLine}-${block.endLine}-${idx}`}
                       id={isAnnotated ? `code-block-${ann.id}` : undefined}
-                      className={`grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] transition-colors ${
+                      className={`grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_390px] transition-colors ${
                         isAnnotated && isOpen
                           ? 'bg-sky-950/20 border-y border-sky-800/50'
                           : isAnnotated
@@ -468,7 +468,7 @@ export default function CodeViewerPage({
                     >
                       {/* Left: Numbered Syntax-Highlighted Code Lines */}
                       <div
-                        className={`overflow-x-auto font-mono text-[12px] leading-6 py-0.5 ${
+                        className={`overflow-x-auto font-mono text-[13.5px] leading-6 py-0.5 ${
                           isAnnotated && isOpen ? 'border-l-2 border-sky-400' : ''
                         }`}
                       >
@@ -479,7 +479,7 @@ export default function CodeViewerPage({
                             const html = highlightedLines[lineNum - 1] ?? '';
                             return (
                               <div key={lineNum} className="flex px-2 hover:bg-slate-800/30">
-                                <span className="w-11 shrink-0 text-right pr-3 text-slate-600 select-none">
+                                <span className="w-12 shrink-0 text-right pr-3 text-slate-600 select-none">
                                   {lineNum}
                                 </span>
                                 <code
@@ -499,25 +499,25 @@ export default function CodeViewerPage({
                             onClick={() =>
                               setOpenNotes((prev) => ({ ...prev, [ann.id]: true }))
                             }
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-sky-950 border border-slate-700/80 hover:border-sky-500/60 text-[11px] text-slate-300 hover:text-sky-200 transition group"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900/90 hover:bg-sky-950 border border-slate-700/80 hover:border-sky-500/60 text-xs text-slate-300 hover:text-sky-200 transition group"
                             title={ann.title}
                           >
-                            <HelpCircle className="w-3.5 h-3.5 text-sky-400" />
+                            <HelpCircle className="w-4 h-4 text-sky-400" />
                             <span>More info</span>
-                            <span className="text-slate-500 group-hover:text-sky-300/80 truncate max-w-[190px]">
+                            <span className="text-slate-500 group-hover:text-sky-300/80 truncate max-w-[205px]">
                               • {ann.title}
                             </span>
                           </button>
                         )}
 
                         {isAnnotated && isOpen && (
-                          <div className="w-full rounded-xl bg-slate-900 border border-sky-500/50 shadow-xl p-3.5 space-y-2.5">
+                          <div className="w-full rounded-xl bg-slate-900 border border-sky-500/50 shadow-xl p-4 space-y-3">
                             <div className="flex items-start justify-between gap-2">
                               <div>
-                                <div className="text-[10px] font-mono text-sky-400">
+                                <div className="text-xs font-mono text-sky-400">
                                   Lines {block.startLine}–{block.endLine}
                                 </div>
-                                <h3 className="text-xs font-bold text-slate-100 mt-0.5">
+                                <h3 className="text-sm font-bold text-slate-100 mt-0.5">
                                   {ann.title}
                                 </h3>
                               </div>
@@ -529,18 +529,18 @@ export default function CodeViewerPage({
                                 aria-label="Close note"
                                 title="Close note"
                               >
-                                <X className="w-3.5 h-3.5" />
+                                <X className="w-4 h-4" />
                               </button>
                             </div>
 
-                            <p className="text-xs text-slate-300 leading-relaxed">
+                            <p className="text-sm text-slate-300 leading-relaxed">
                               <InlineWikiText text={ann.body} />
                             </p>
 
                             {/* Cross-file deep links (open in new tab) */}
                             {ann.codeLinks?.length > 0 && (
-                              <div className="pt-1 space-y-1">
-                                <div className="text-[10px] uppercase tracking-wider font-semibold text-slate-500">
+                              <div className="pt-1 space-y-1.5">
+                                <div className="text-[11px] uppercase tracking-wider font-semibold text-slate-500">
                                   Related Code (New Tab)
                                 </div>
                                 <div className="flex flex-wrap gap-1.5">
@@ -552,11 +552,11 @@ export default function CodeViewerPage({
                                       )}&anchor=${encodeURIComponent(cl.anchor)}`}
                                       target="_blank"
                                       rel="noreferrer"
-                                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-950 hover:bg-slate-800 border border-slate-700 hover:border-sky-500/60 font-mono text-[10px] text-emerald-300 transition"
+                                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-950 hover:bg-slate-800 border border-slate-700 hover:border-sky-500/60 font-mono text-xs text-emerald-300 transition"
                                     >
-                                      <FileCode2 className="w-2.5 h-2.5" />
+                                      <FileCode2 className="w-3 h-3" />
                                       {cl.label}
-                                      <ExternalLink className="w-2.5 h-2.5 opacity-75" />
+                                      <ExternalLink className="w-3 h-3 opacity-75" />
                                     </a>
                                   ))}
                                 </div>
@@ -575,11 +575,11 @@ export default function CodeViewerPage({
                                       href={`#/docs/${slug}`}
                                       target="_blank"
                                       rel="noreferrer"
-                                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-sky-950/70 hover:bg-sky-900 border border-sky-800/70 text-[10px] text-sky-300 transition"
+                                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-sky-950/70 hover:bg-sky-900 border border-sky-800/70 text-xs text-sky-300 transition"
                                     >
-                                      <BookOpen className="w-2.5 h-2.5" />
+                                      <BookOpen className="w-3 h-3" />
                                       {doc.title}
-                                      <ExternalLink className="w-2.5 h-2.5 opacity-75" />
+                                      <ExternalLink className="w-3 h-3 opacity-75" />
                                     </a>
                                   );
                                 })}

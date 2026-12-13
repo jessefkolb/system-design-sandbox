@@ -36,7 +36,7 @@ export default function TutorialOverlay({
 
   if (minimized) {
     return (
-      <div className="absolute bottom-12 left-4 z-20 flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900/95 backdrop-blur border border-sky-500/40 shadow-2xl text-xs">
+      <div className="absolute bottom-14 left-4 z-20 flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-900/95 backdrop-blur border border-sky-500/40 shadow-2xl text-sm">
         <GraduationCap className="w-4 h-4 text-sky-400" />
         <span className="font-semibold text-slate-100">
           Tutorial: Step {stepIndex + 1}/{totalSteps}
@@ -46,11 +46,11 @@ export default function TutorialOverlay({
           className="p-1 rounded hover:bg-slate-800 text-slate-300"
           title="Expand tutorial guide"
         >
-          <Maximize2 className="w-3.5 h-3.5" />
+          <Maximize2 className="w-4 h-4" />
         </button>
         <button
           onClick={onExit}
-          className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700"
+          className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs"
         >
           Exit
         </button>
@@ -59,15 +59,15 @@ export default function TutorialOverlay({
   }
 
   return (
-    <div className="absolute bottom-12 left-4 z-20 w-[395px] max-w-[92vw] rounded-xl bg-slate-900/95 backdrop-blur-md border border-sky-500/40 shadow-2xl text-slate-100 overflow-hidden">
+    <div className="absolute bottom-14 left-4 z-20 w-[430px] max-w-[92vw] rounded-xl bg-slate-900/95 backdrop-blur-md border border-sky-500/40 shadow-2xl text-slate-100 overflow-hidden">
       {/* Header */}
-      <div className="px-3.5 py-2.5 bg-slate-950/80 border-b border-slate-800 flex items-center justify-between gap-2">
+      <div className="px-4 py-3 bg-slate-950/80 border-b border-slate-800 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <GraduationCap className="w-4 h-4 text-sky-400 shrink-0" />
           <select
             value={tutorial.id}
             onChange={(e) => onSelectTutorial(e.target.value)}
-            className="bg-slate-900 border border-slate-700 text-xs font-semibold text-slate-100 rounded-md px-2 py-1 truncate max-w-[215px] focus:outline-none focus:border-sky-400"
+            className="bg-slate-900 border border-slate-700 text-[13px] font-semibold text-slate-100 rounded-md px-2.5 py-1 truncate max-w-[235px] focus:outline-none focus:border-sky-400"
           >
             {tutorials.map((t) => (
               <option key={t.id} value={t.id}>
@@ -83,14 +83,14 @@ export default function TutorialOverlay({
             className="p-1 rounded text-slate-400 hover:text-slate-100 hover:bg-slate-800"
             title="Minimize tutorial card"
           >
-            <Minus className="w-3.5 h-3.5" />
+            <Minus className="w-4 h-4" />
           </button>
           <button
             onClick={onExit}
-            className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-medium text-slate-200 transition"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition"
             title="Exit Tutorial Mode (Esc)"
           >
-            <X className="w-3 h-3" />
+            <X className="w-3.5 h-3.5" />
             Exit
           </button>
         </div>
@@ -105,14 +105,14 @@ export default function TutorialOverlay({
       </div>
 
       {/* Step Body */}
-      <div className="p-3.5 space-y-2.5">
-        <div className="flex items-center justify-between text-[11px]">
+      <div className="p-4 space-y-3">
+        <div className="flex items-center justify-between text-xs">
           <span className="uppercase tracking-wider font-semibold text-sky-400">
             Step {stepIndex + 1} of {totalSteps}
           </span>
           {completed ? (
             <span className="inline-flex items-center gap-1 text-emerald-300 font-semibold">
-              <CheckCircle2 className="w-3.5 h-3.5" />
+              <CheckCircle2 className="w-4 h-4" />
               Observed
             </span>
           ) : (
@@ -121,14 +121,14 @@ export default function TutorialOverlay({
         </div>
 
         <div>
-          <h3 className="text-sm font-bold text-slate-100">{step.title}</h3>
-          <p className="text-xs text-slate-200 mt-1 leading-relaxed">{step.instruction}</p>
+          <h3 className="text-base font-bold text-slate-100">{step.title}</h3>
+          <p className="text-sm text-slate-200 mt-1 leading-relaxed">{step.instruction}</p>
         </div>
 
         {/* Real-time Telemetry Observation */}
         {observation && (
           <div
-            className={`p-2.5 rounded-lg border text-xs leading-relaxed ${
+            className={`p-3 rounded-lg border text-[13px] leading-relaxed ${
               completed
                 ? 'bg-emerald-950/60 border-emerald-700/70 text-emerald-200'
                 : 'bg-sky-950/50 border-sky-800/70 text-sky-200'
@@ -139,8 +139,8 @@ export default function TutorialOverlay({
           </div>
         )}
 
-        <div className="space-y-1.5">
-          <p className="text-[11px] text-slate-400 leading-relaxed">
+        <div className="space-y-2">
+          <p className="text-xs text-slate-400 leading-relaxed">
             <strong className="text-slate-300">Why:</strong> {step.why}
           </p>
 
@@ -151,11 +151,11 @@ export default function TutorialOverlay({
                 href={`#/docs/${step.docSlug}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-950/80 hover:bg-sky-900 border border-sky-700/70 text-[11px] font-medium text-sky-300 transition"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-sky-950/80 hover:bg-sky-900 border border-sky-700/70 text-xs font-medium text-sky-300 transition"
               >
-                <BookOpen className="w-3 h-3" />
+                <BookOpen className="w-3.5 h-3.5" />
                 More info
-                <ExternalLink className="w-2.5 h-2.5 opacity-80" />
+                <ExternalLink className="w-3 h-3 opacity-80" />
               </a>
 
               {step.extraDocs?.map((doc) => (
@@ -164,10 +164,10 @@ export default function TutorialOverlay({
                   href={`#/docs/${doc.slug}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-300 transition"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-xs text-slate-300 transition"
                 >
                   {doc.label}
-                  <ExternalLink className="w-2.5 h-2.5 opacity-70" />
+                  <ExternalLink className="w-3 h-3 opacity-70" />
                 </a>
               ))}
             </div>
@@ -176,22 +176,22 @@ export default function TutorialOverlay({
 
         {/* Footer Navigation */}
         <div className="pt-1 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <button
               onClick={onPrevStep}
               disabled={stepIndex === 0}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 border border-slate-700 text-xs text-slate-200 transition"
+              className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 border border-slate-700 text-[13px] text-slate-200 transition"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
+              <ArrowLeft className="w-4 h-4" />
               Back
             </button>
 
             {step.quickAction && !completed && (
               <button
                 onClick={() => onQuickAction(step.quickAction)}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-600/90 hover:bg-indigo-500 text-xs font-medium text-white transition"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-indigo-600/90 hover:bg-indigo-500 text-[13px] font-medium text-white transition"
               >
-                <Sparkles className="w-3 h-3" />
+                <Sparkles className="w-3.5 h-3.5" />
                 {step.quickAction.label}
               </button>
             )}
@@ -199,14 +199,14 @@ export default function TutorialOverlay({
 
           <button
             onClick={onNextStep}
-            className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] font-semibold transition ${
               completed
                 ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-[0_0_12px_rgba(16,185,129,0.4)]'
                 : 'bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200'
             }`}
           >
             {isLastStep ? (isLastTutorial ? 'Finish & Free Play' : 'Next Scenario') : 'Next Step'}
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-4 h-4" />
           </button>
         </div>
       </div>
